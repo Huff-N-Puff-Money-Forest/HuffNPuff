@@ -7,14 +7,9 @@
   <title>Privacy Policy — Huff N Puff: Money Forest</title>
   <style>
     :root {
-      --night-deep: #070A14;
-      --night-mid: #101A2E;
-      --forest-glow: #1B3429;
       --parchment-top: #FDF2DA;
       --parchment-bot: #ECD3A3;
       --parchment-tile: #F7E8C8;
-      --wood-top: #D69447;
-      --wood-bot: #8B4E19;
       --wood-border: #6F3F16;
       --wood-dark: #43220B;
       --gold-top: #FFE58A;
@@ -27,7 +22,6 @@
       --green-lip: #1B5212;
       --ink-dark: #43220B;
       --ink-muted: #764B26;
-      --ink-light: #FFF8E8;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -35,7 +29,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "PingFang SC", "Hiragino Sans", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", sans-serif;
       color: var(--ink-dark);
       background:
         radial-gradient(ellipse 85% 42% at 50% 0%, rgba(255, 198, 72, 0.16), transparent 65%),
@@ -48,7 +42,6 @@
       position: relative;
     }
 
-    /* Enchanted fireflies */
     .fireflies {
       position: fixed;
       inset: 0;
@@ -85,14 +78,11 @@
       z-index: 1;
     }
 
-    /* Top Nav Bar */
     .topbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: center;
       margin-bottom: 14px;
-      flex-wrap: wrap;
     }
     .nav-pills {
       display: inline-flex;
@@ -104,10 +94,10 @@
     }
     .nav-pill {
       text-decoration: none;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #E8D9BE;
-      padding: 6px 13px;
+      padding: 6px 16px;
       border-radius: 999px;
       transition: all 0.18s ease;
     }
@@ -116,27 +106,13 @@
       color: var(--wood-dark);
       box-shadow: 0 2px 0 var(--gold-lip);
     }
-    .lang-btn {
-      appearance: none;
-      border: 1.5px solid rgba(255, 198, 72, 0.5);
-      background: rgba(20, 28, 48, 0.85);
-      color: #FFE492;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .lang-btn:active { transform: translateY(1px); }
 
-    /* Hero Crest Header */
     .hero-banner {
       background: linear-gradient(180deg, #D99748 0%, #A96424 52%, #7D4415 100%);
       border: 3px solid var(--wood-dark);
       border-radius: 24px 24px 10px 10px;
       padding: 20px 18px 18px;
       text-align: center;
-      position: relative;
       box-shadow:
         inset 0 2px 0 rgba(255, 232, 168, 0.55),
         inset 0 -3px 0 rgba(67, 34, 11, 0.45),
@@ -187,7 +163,6 @@
       opacity: 0.94;
     }
 
-    /* Parchment Scroll Body */
     .scroll-card {
       background: linear-gradient(180deg, var(--parchment-top) 0%, #F6E4BE 52%, var(--parchment-bot) 100%);
       border: 3px solid var(--wood-border);
@@ -199,7 +174,6 @@
         0 18px 40px rgba(0, 0, 0, 0.5);
     }
 
-    /* Quick Trust Badges */
     .badge-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -217,17 +191,8 @@
       text-align: center;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
     }
-    .trust-icon {
-      font-size: 20px;
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-    .trust-label {
-      font-size: 11.5px;
-      font-weight: 900;
-      color: var(--ink-dark);
-      line-height: 1.25;
-    }
+    .trust-icon { font-size: 20px; line-height: 1; margin-bottom: 4px; }
+    .trust-label { font-size: 11.5px; font-weight: 900; color: var(--ink-dark); line-height: 1.25; }
 
     .lead-box {
       background: rgba(255, 251, 240, 0.78);
@@ -241,7 +206,6 @@
       color: var(--ink-dark);
     }
 
-    /* Section Tiles */
     .section {
       background: rgba(255, 249, 236, 0.76);
       border: 1.6px solid #D8B77E;
@@ -272,21 +236,11 @@
       border: 1.5px solid var(--wood-border);
       flex-shrink: 0;
     }
-    .section p {
-      margin: 0 0 8px;
-      font-size: 13.8px;
-      color: #4E2C12;
-    }
+    .section p { margin: 0 0 8px; font-size: 13.8px; color: #4E2C12; }
     .section p:last-child { margin-bottom: 0; }
-    .section ul {
-      margin: 6px 0 2px;
-      padding-left: 20px;
-      font-size: 13.5px;
-      color: #4E2C12;
-    }
+    .section ul { margin: 6px 0 2px; padding-left: 20px; font-size: 13.5px; color: #4E2C12; }
     .section li { margin-bottom: 5px; }
 
-    /* Contact Card */
     .contact-card {
       margin-top: 16px;
       background: linear-gradient(180deg, #FFF5DB, #F3D9A6);
@@ -295,23 +249,9 @@
       padding: 16px;
       text-align: center;
     }
-    .contact-card h3 {
-      margin: 0 0 4px;
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--ink-dark);
-    }
-    .contact-card p {
-      margin: 0 0 12px;
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
+    .contact-card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 900; color: var(--ink-dark); }
+    .contact-card p { margin: 0 0 12px; font-size: 13px; color: var(--ink-muted); }
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .game-btn {
       display: inline-flex;
       align-items: center;
@@ -345,15 +285,7 @@
       font-size: 11.5px;
       color: rgba(232, 217, 190, 0.68);
     }
-    .footer a {
-      color: #FFD863;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    [data-lang="zh"] { display: none; }
-    body.zh [data-lang="en"] { display: none; }
-    body.zh [data-lang="zh"] { display: revert; }
+    .footer a { color: #FFD863; text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -369,16 +301,9 @@
   <main class="wrap">
     <nav class="topbar" aria-label="Page navigation">
       <div class="nav-pills">
-        <a class="nav-pill active" href="./privacy-policy.html">
-          <span data-lang="en">Privacy Policy</span>
-          <span data-lang="zh">隐私协议</span>
-        </a>
-        <a class="nav-pill" href="./support.html">
-          <span data-lang="en">Support</span>
-          <span data-lang="zh">技术支持</span>
-        </a>
+        <a class="nav-pill active" href="./privacy-policy.html">Privacy Policy</a>
+        <a class="nav-pill" href="./support.html">Support</a>
       </div>
-      <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">中文 / EN</button>
     </nav>
 
     <header class="hero-banner">
@@ -391,126 +316,69 @@
         </svg>
       </div>
       <div class="game-kicker">Huff N Puff: Money Forest</div>
-      <h1 class="hero-title">
-        <span data-lang="en">Privacy Policy</span>
-        <span data-lang="zh">隐私协议</span>
-      </h1>
-      <p class="hero-sub">
-        <span data-lang="en">Effective Date: December 2026 · Offline iOS Action Survival RPG</span>
-        <span data-lang="zh">生效日期：2026 年 12 月 · 单机离线森林动作生存 RPG</span>
-      </p>
+      <h1 class="hero-title">Privacy Policy</h1>
+      <p class="hero-sub">Effective Date: December 2026 · Offline iOS Action Survival RPG</p>
     </header>
 
     <article class="scroll-card">
       <div class="badge-grid">
         <div class="trust-badge">
           <div class="trust-icon" aria-hidden="true">&#x1F332;</div>
-          <div class="trust-label">
-            <span data-lang="en">100% Offline Play</span>
-            <span data-lang="zh">纯单机离线游玩</span>
-          </div>
+          <div class="trust-label">100% Offline Play</div>
         </div>
         <div class="trust-badge">
           <div class="trust-icon" aria-hidden="true">&#x1F6E1;&#xFE0F;</div>
-          <div class="trust-label">
-            <span data-lang="en">Zero Data Collected</span>
-            <span data-lang="zh">不收集个人数据</span>
-          </div>
+          <div class="trust-label">Zero Data Collected</div>
         </div>
         <div class="trust-badge">
           <div class="trust-icon" aria-hidden="true">&#x2728;</div>
-          <div class="trust-label">
-            <span data-lang="en">No Ads · No Tracking</span>
-            <span data-lang="zh">无广告 · 无追踪</span>
-          </div>
+          <div class="trust-label">No Ads · No Tracking</div>
         </div>
         <div class="trust-badge">
           <div class="trust-icon" aria-hidden="true">&#x1F48E;</div>
-          <div class="trust-label">
-            <span data-lang="en">Local Save Only</span>
-            <span data-lang="zh">进度仅存本机</span>
-          </div>
+          <div class="trust-label">Local Save Only</div>
         </div>
       </div>
 
       <div class="lead-box">
-        <span data-lang="en"><strong>Huff N Puff: Money Forest</strong> is crafted as a completely offline single-player adventure. Your forest runs, upgrades, and preferences stay strictly on your iPhone — we never track you, profile you, or collect your personal data.</span>
-        <span data-lang="zh"><strong>《Huff N Puff: Money Forest》</strong>是一款纯单机离线动作生存游戏。您的冒险进度、升级记录与个人设置均仅保存在您的 iPhone 本地，我们不会追踪您，也不会收集、上传或出售任何个人信息。</span>
+        <strong>Huff N Puff: Money Forest</strong> is crafted as a completely offline single-player adventure. Your forest runs, upgrades, and preferences stay strictly on your iPhone — we never track you, profile you, or collect your personal data.
       </div>
 
       <section class="section">
-        <h2>
-          <span class="sec-num">1</span>
-          <span data-lang="en">Information We Do Not Collect</span>
-          <span data-lang="zh">我们不收集的信息</span>
-        </h2>
-        <p data-lang="en">We do <strong>not</strong> collect, store on external servers, transmit, sell, or share any personal information or device data. Specifically, the app does not collect:</p>
-        <p data-lang="zh">我们<strong>不会</strong>收集、向外部服务器传输、出售或向任何第三方共享您的个人信息或设备数据。本应用不会收集以下任何内容：</p>
-        <ul data-lang="en">
+        <h2><span class="sec-num">1</span>Information We Do Not Collect</h2>
+        <p>We do <strong>not</strong> collect, store on external servers, transmit, sell, or share any personal information or device data. Specifically, the app does not collect:</p>
+        <ul>
           <li>Names, email addresses, phone numbers, or account credentials (no login or registration is required).</li>
           <li>Advertising identifiers (IDFA), cross-app tracking data, or behavioral analytics.</li>
           <li>Precise or approximate location data, contacts, photos, camera, or microphone access.</li>
           <li>Payment or billing records (the game contains no in-app purchases and no third-party advertising SDKs).</li>
         </ul>
-        <ul data-lang="zh">
-          <li>姓名、电子邮箱、手机号或账号凭据（游戏无需登录或注册）。</li>
-          <li>广告标识符（IDFA）、跨应用追踪数据或行为统计分析。</li>
-          <li>位置信息、通讯录、相册、相机或麦克风权限数据。</li>
-          <li>支付或账单记录（游戏无内购项目，且未接入任何第三方广告 SDK）。</li>
-        </ul>
       </section>
 
       <section class="section">
-        <h2>
-          <span class="sec-num">2</span>
-          <span data-lang="en">On-Device Local Storage</span>
-          <span data-lang="zh">设备本地存档</span>
-        </h2>
-        <p data-lang="en">All gameplay data — including your chosen adventurer nickname and avatar, unlocked levels, Huff Trials rank, Wind Workshop upgrades, 7 gear slots, chests, daily tasks, achievements, diamond balance, and audio/language settings — is stored exclusively on your device using standard iOS local storage.</p>
-        <p data-lang="zh">所有游戏数据（包括自定义昵称与头像、关卡解锁进度、试炼段位、风之工坊升级、7 件装备栏位、宝箱、每日任务、成就、钻石余额以及音效/语言设置）均仅通过 iOS 系统本地存储保存在您的设备上。</p>
-        <p data-lang="en"><strong>Deletion &amp; Control:</strong> You have full control over your local save at any time. Open <em>Settings → Reset Save Data</em> in the village hub to erase all local progress immediately, or uninstall the app to remove all locally stored data from your device.</p>
-        <p data-lang="zh"><strong>数据删除与控制：</strong>您可随时管理本地存档。在主城打开<em>“设置 → 重置存档数据”</em>即可立即清除全部本地进度，或直接卸载应用以移除设备上的所有本地数据。</p>
+        <h2><span class="sec-num">2</span>On-Device Local Storage</h2>
+        <p>All gameplay data — including your chosen adventurer nickname and avatar, unlocked levels, Huff Trials rank, Wind Workshop upgrades, 7 gear slots, chests, daily tasks, achievements, diamond balance, and audio/language settings — is stored exclusively on your device using standard iOS local storage.</p>
+        <p><strong>Deletion &amp; Control:</strong> You have full control over your local save at any time. Open <em>Settings → Reset Save Data</em> in the village hub to erase all local progress immediately, or uninstall the app to remove all locally stored data from your device.</p>
       </section>
 
       <section class="section">
-        <h2>
-          <span class="sec-num">3</span>
-          <span data-lang="en">In-App WebView &amp; Support Pages</span>
-          <span data-lang="zh">应用内网页与支持页面</span>
-        </h2>
-        <p data-lang="en">Core gameplay works 100% offline. Only when you explicitly tap <em>Privacy Policy</em> or <em>Support</em> inside the game's Settings or Title screen will the app open an in-app WebView to load the latest hosted page. If your device is offline or the page cannot be reached, the app automatically displays the bundled local copy stored inside the game.</p>
-        <p data-lang="zh">核心游玩流程 100% 支持离线运行。仅当您在游戏设置或标题页主动点击<em>“隐私政策”</em>或<em>“技术支持”</em>时，应用才会通过内置 WebView 优先加载最新线上页面；若当前无网络或远程页面不可达，系统将自动切换展示应用内置的本地网页副本。</p>
+        <h2><span class="sec-num">3</span>In-App WebView &amp; Support Pages</h2>
+        <p>Core gameplay works 100% offline. Only when you explicitly tap <em>Privacy Policy</em> or <em>Support</em> inside the game's Settings or Title screen will the app open an in-app WebView to load the latest hosted page. If your device is offline or the page cannot be reached, the app automatically displays the bundled local copy stored inside the game.</p>
       </section>
 
       <section class="section">
-        <h2>
-          <span class="sec-num">4</span>
-          <span data-lang="en">Children's Privacy</span>
-          <span data-lang="zh">儿童隐私保护</span>
-        </h2>
-        <p data-lang="en">Because Huff N Puff: Money Forest does not collect personal data from anyone, does not include chat or user-generated content, and has no ads or behavioral tracking, it is designed to respect children's privacy protections worldwide.</p>
-        <p data-lang="zh">由于《Huff N Puff: Money Forest》不向任何用户收集个人信息，不含聊天或用户生成内容，且无广告与行为追踪，本应用符合全球适用的儿童隐私保护要求。</p>
+        <h2><span class="sec-num">4</span>Children's Privacy</h2>
+        <p>Because Huff N Puff: Money Forest does not collect personal data from anyone, does not include chat or user-generated content, and has no ads or behavioral tracking, it is designed to respect children's privacy protections worldwide.</p>
       </section>
 
       <section class="section">
-        <h2>
-          <span class="sec-num">5</span>
-          <span data-lang="en">Support Emails &amp; Policy Updates</span>
-          <span data-lang="zh">技术支持邮件与政策更新</span>
-        </h2>
-        <p data-lang="en">If you voluntarily email our support address for help, we use your email address and message solely to respond to your inquiry and troubleshoot your issue. We never share or sell support correspondence. If we update this Privacy Policy in a future version, the revised policy will be posted on this page with an updated effective date.</p>
-        <p data-lang="zh">如果您主动发送邮件至技术支持邮箱寻求帮助，您的邮箱地址及邮件内容仅用于回复咨询与排查问题，绝不对外共享或出售。若未来版本更新本隐私协议，最新内容将发布于本页面并更新生效日期。</p>
+        <h2><span class="sec-num">5</span>Support Emails &amp; Policy Updates</h2>
+        <p>If you voluntarily email our support address for help, we use your email address and message solely to respond to your inquiry and troubleshoot your issue. We never share or sell support correspondence. If we update this Privacy Policy in a future version, the revised policy will be posted on this page with an updated effective date.</p>
       </section>
 
       <div class="contact-card">
-        <h3>
-          <span data-lang="en">Questions About Your Privacy?</span>
-          <span data-lang="zh">对隐私政策有任何疑问？</span>
-        </h3>
-        <p>
-          <span data-lang="en">Reach out to the Money Forest support team anytime.</span>
-          <span data-lang="zh">欢迎随时通过邮件联系我们获取帮助。</span>
-        </p>
+        <h3>Questions About Your Privacy?</h3>
+        <p>Reach out to the Money Forest support team anytime.</p>
         <div class="btn-row">
           <a class="game-btn game-btn-gold" href="mailto:support@HuffNPuff.com">
             <span>&#x2709;&#xFE0F;</span>
@@ -518,8 +386,7 @@
           </a>
           <a class="game-btn game-btn-green" href="./support.html">
             <span>&#x1F9ED;</span>
-            <span data-lang="en">Open Support Guide</span>
-            <span data-lang="zh">前往技术支持</span>
+            <span>Open Support Guide</span>
           </a>
         </div>
       </div>
@@ -529,28 +396,5 @@
       <div>Huff N Puff: Money Forest · <a href="mailto:support@HuffNPuff.com">support@HuffNPuff.com</a></div>
     </footer>
   </main>
-
-  <script>
-    (function () {
-      var btn = document.getElementById('langToggle');
-      function applyLang(lang) {
-        if (lang === 'zh') {
-          document.body.classList.add('zh');
-          document.documentElement.lang = 'zh-Hans';
-          btn.textContent = 'Switch to English';
-        } else {
-          document.body.classList.remove('zh');
-          document.documentElement.lang = 'en';
-          btn.textContent = '切换中文';
-        }
-      }
-      var params = new URLSearchParams(window.location.search);
-      var initLang = params.get('lang') === 'zh' ? 'zh' : 'en';
-      applyLang(initLang);
-      btn.addEventListener('click', function () {
-        applyLang(document.body.classList.contains('zh') ? 'en' : 'zh');
-      });
-    })();
-  </script>
 </body>
 </html>

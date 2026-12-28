@@ -9,17 +9,12 @@
     :root {
       --parchment-top: #FDF2DA;
       --parchment-bot: #ECD3A3;
-      --parchment-tile: #F7E8C8;
       --wood-border: #6F3F16;
       --wood-dark: #43220B;
       --gold-top: #FFE58A;
       --gold-mid: #FFB22E;
       --gold-bot: #DE7B0C;
       --gold-lip: #8A4504;
-      --green-top: #94EB75;
-      --green-mid: #4CB83A;
-      --green-bot: #2E8220;
-      --green-lip: #1B5212;
       --blue-top: #7AD9FF;
       --blue-mid: #2FA4F5;
       --blue-bot: #1A6ED1;
@@ -33,7 +28,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "PingFang SC", "Hiragino Sans", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", sans-serif;
       color: var(--ink-dark);
       background:
         radial-gradient(ellipse 85% 42% at 50% 0%, rgba(255, 198, 72, 0.16), transparent 65%),
@@ -74,20 +69,13 @@
       50% { transform: translate(12px, -18px) scale(1.25); opacity: 0.88; }
     }
 
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
+    .wrap { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
 
     .topbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: center;
       margin-bottom: 14px;
-      flex-wrap: wrap;
     }
     .nav-pills {
       display: inline-flex;
@@ -99,10 +87,10 @@
     }
     .nav-pill {
       text-decoration: none;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #E8D9BE;
-      padding: 6px 13px;
+      padding: 6px 16px;
       border-radius: 999px;
       transition: all 0.18s ease;
     }
@@ -110,17 +98,6 @@
       background: linear-gradient(180deg, var(--gold-top), var(--gold-mid) 55%, var(--gold-bot));
       color: var(--wood-dark);
       box-shadow: 0 2px 0 var(--gold-lip);
-    }
-    .lang-btn {
-      appearance: none;
-      border: 1.5px solid rgba(255, 198, 72, 0.5);
-      background: rgba(20, 28, 48, 0.85);
-      color: #FFE492;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
     }
 
     .hero-banner {
@@ -171,12 +148,7 @@
          1.5px  1.5px 0 var(--wood-dark),
          0 3px 6px rgba(0, 0, 0, 0.45);
     }
-    .hero-sub {
-      margin: 6px 0 0;
-      font-size: 13px;
-      font-weight: 700;
-      color: #FFF4D6;
-    }
+    .hero-sub { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: #FFF4D6; }
 
     .scroll-card {
       background: linear-gradient(180deg, var(--parchment-top) 0%, #F6E4BE 52%, var(--parchment-bot) 100%);
@@ -189,7 +161,6 @@
         0 18px 40px rgba(0, 0, 0, 0.5);
     }
 
-    /* Quick Contact Strip */
     .support-hero-box {
       background: linear-gradient(180deg, #FFF7E2, #F3DCAC);
       border: 2px solid #C88C3B;
@@ -198,18 +169,8 @@
       margin-bottom: 16px;
       text-align: center;
     }
-    .support-hero-box p {
-      margin: 0 0 12px;
-      font-size: 13.8px;
-      color: #4F2C12;
-      font-weight: 600;
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
+    .support-hero-box p { margin: 0 0 12px; font-size: 13.8px; color: #4F2C12; font-weight: 600; }
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .game-btn {
       display: inline-flex;
       align-items: center;
@@ -256,12 +217,7 @@
       background: linear-gradient(90deg, #CFA666, transparent);
     }
 
-    /* Quick Game Guide Cards */
-    .guide-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 9px;
-    }
+    .guide-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
     @media (min-width: 560px) {
       .guide-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -271,18 +227,9 @@
       border-radius: 14px;
       padding: 12px 13px;
     }
-    .guide-tile strong {
-      display: block;
-      font-size: 13.8px;
-      color: #552A0A;
-      margin-bottom: 3px;
-    }
-    .guide-tile span {
-      font-size: 12.8px;
-      color: #6B4320;
-    }
+    .guide-tile strong { display: block; font-size: 13.8px; color: #552A0A; margin-bottom: 3px; }
+    .guide-tile span { font-size: 12.8px; color: #6B4320; }
 
-    /* Collapsible FAQ */
     details.faq {
       background: rgba(255, 250, 238, 0.82);
       border: 1.6px solid #D6B47B;
@@ -318,14 +265,12 @@
     }
     details.faq[open] summary::after { content: "−"; }
     .faq-body {
-      padding: 0 14px 13px;
+      padding: 10px 14px 13px;
       font-size: 13.4px;
       color: #563216;
       border-top: 1px dashed #DFC28C;
-      padding-top: 10px;
     }
 
-    /* Bug Report Checklist */
     .checklist {
       background: rgba(255, 250, 238, 0.82);
       border: 1.6px solid #D6B47B;
@@ -334,10 +279,7 @@
       font-size: 13.5px;
       color: #4E2C12;
     }
-    .checklist ul {
-      margin: 6px 0 0;
-      padding-left: 20px;
-    }
+    .checklist ul { margin: 6px 0 0; padding-left: 20px; }
     .checklist li { margin-bottom: 5px; }
 
     .copy-toast {
@@ -355,15 +297,7 @@
       font-size: 11.5px;
       color: rgba(232, 217, 190, 0.68);
     }
-    .footer a {
-      color: #FFD863;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    [data-lang="zh"] { display: none; }
-    body.zh [data-lang="en"] { display: none; }
-    body.zh [data-lang="zh"] { display: revert; }
+    .footer a { color: #FFD863; text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -378,16 +312,9 @@
   <main class="wrap">
     <nav class="topbar" aria-label="Page navigation">
       <div class="nav-pills">
-        <a class="nav-pill" href="./privacy-policy.html">
-          <span data-lang="en">Privacy Policy</span>
-          <span data-lang="zh">隐私协议</span>
-        </a>
-        <a class="nav-pill active" href="./support.html">
-          <span data-lang="en">Support</span>
-          <span data-lang="zh">技术支持</span>
-        </a>
+        <a class="nav-pill" href="./privacy-policy.html">Privacy Policy</a>
+        <a class="nav-pill active" href="./support.html">Support</a>
       </div>
-      <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">中文 / EN</button>
     </nav>
 
     <header class="hero-banner">
@@ -399,20 +326,13 @@
         </svg>
       </div>
       <div class="game-kicker">Huff N Puff: Money Forest</div>
-      <h1 class="hero-title">
-        <span data-lang="en">Adventurer Support</span>
-        <span data-lang="zh">冒险者技术支持</span>
-      </h1>
-      <p class="hero-sub">
-        <span data-lang="en">Guides · Troubleshooting · Contact · iPhone Portrait Edition</span>
-        <span data-lang="zh">玩法指引 · 常见问题排查 · 联系我们 · iPhone 竖屏版</span>
-      </p>
+      <h1 class="hero-title">Adventurer Support</h1>
+      <p class="hero-sub">Guides · Troubleshooting · Contact · iPhone Portrait Edition</p>
     </header>
 
     <article class="scroll-card">
       <div class="support-hero-box">
-        <p data-lang="en">Need help in the Money Forest? Browse quick answers below or email our support team directly.</p>
-        <p data-lang="zh">在金钱森林中遇到问题了吗？您可以先浏览下方常见问题，或直接发邮件联系我们。</p>
+        <p>Need help in the Money Forest? Browse quick answers below or email our support team directly.</p>
         <div class="btn-row">
           <a class="game-btn game-btn-gold" href="mailto:support@HuffNPuff.com?subject=Huff%20N%20Puff%20Support">
             <span>&#x2709;&#xFE0F;</span>
@@ -420,120 +340,71 @@
           </a>
           <button class="game-btn game-btn-blue" id="copyEmailBtn" type="button">
             <span>&#x1F4CB;</span>
-            <span data-lang="en">Copy Email</span>
-            <span data-lang="zh">复制邮箱</span>
+            <span>Copy Email</span>
           </button>
         </div>
         <div class="copy-toast" id="copyToast" role="status" aria-live="polite">
-          <span data-lang="en">Copied support@HuffNPuff.com to clipboard!</span>
-          <span data-lang="zh">已复制 support@HuffNPuff.com 到剪贴板！</span>
+          Copied support@HuffNPuff.com to clipboard!
         </div>
       </div>
 
-      <div class="sec-title">
-        <span data-lang="en">Quick Forest Guide</span>
-        <span data-lang="zh">森林快速上手</span>
-      </div>
+      <div class="sec-title">Quick Forest Guide</div>
       <div class="guide-grid">
         <div class="guide-tile">
-          <strong>
-            <span data-lang="en">&#x1F32C;&#xFE0F; One-Thumb Auto-Attack</span>
-            <span data-lang="zh">&#x1F32C;&#xFE0F; 单指移动 · 自动吹风攻击</span>
-          </strong>
-          <span data-lang="en">Drag anywhere on screen to move Huff. He automatically blows gusts at the nearest wolf — focus on dodging and collecting coins.</span>
-          <span data-lang="zh">拖动屏幕任意位置控制主角移动，Huff 会自动向最近的狼吹出疾风，您只需专注走位与拾取金币。</span>
+          <strong>&#x1F32C;&#xFE0F; One-Thumb Auto-Attack</strong>
+          <span>Drag anywhere on screen to move Huff. He automatically blows gusts at the nearest wolf — focus on dodging and collecting coins.</span>
         </div>
         <div class="guide-tile">
-          <strong>
-            <span data-lang="en">&#x1F437; Summon Pig Allies</span>
-            <span data-lang="zh">&#x1F437; 召唤三只小猪盟友</span>
-          </strong>
-          <span data-lang="en">Recruit Straw Pig, Wood Pig, or Brick Pig during a run and tap the portrait button on the right to call them into battle.</span>
-          <span data-lang="zh">局内可招募草屋猪、木屋猪或砖屋猪，点击右侧头像按钮即可召唤盟友助战。</span>
+          <strong>&#x1F437; Summon Pig Allies</strong>
+          <span>Recruit Straw Pig, Wood Pig, or Brick Pig during a run and tap the portrait button on the right to call them into battle.</span>
         </div>
         <div class="guide-tile">
-          <strong>
-            <span data-lang="en">&#x1F528; Permanent Village Upgrades</span>
-            <span data-lang="zh">&#x1F528; 主城永久养成体系</span>
-          </strong>
-          <span data-lang="en">Spend earned diamonds at Huff Trials (15 ranks), Wind Workshop (5 gust skills), and Chests to grow permanently stronger.</span>
-          <span data-lang="zh">使用局内与任务获得的钻石在试炼（15阶）、风之工坊（5种风系技能）与宝箱中永久强化实力。</span>
+          <strong>&#x1F528; Permanent Village Upgrades</strong>
+          <span>Spend earned diamonds at Huff Trials (15 ranks), Wind Workshop (5 gust skills), and Chests to grow permanently stronger.</span>
         </div>
         <div class="guide-tile">
-          <strong>
-            <span data-lang="en">&#x1F30D; 4 Languages &amp; Offline Play</span>
-            <span data-lang="zh">&#x1F30D; 四国语言 · 全程离线畅玩</span>
-          </strong>
-          <span data-lang="en">Switch between English, 中文, 日本語, and Español anytime in Settings. No Wi-Fi or account required.</span>
-          <span data-lang="zh">可在主城“设置”中随时切换 English / 中文 / 日本語 / Español，无需联网或登录账号。</span>
+          <strong>&#x1F332; 100% Offline Adventure</strong>
+          <span>Enjoy all 10 forest stages, daily tasks, achievements, and gear drops anywhere on iPhone — no Wi-Fi or account required.</span>
         </div>
       </div>
 
-      <div class="sec-title">
-        <span data-lang="en">Frequently Asked Questions</span>
-        <span data-lang="zh">常见问题解答</span>
-      </div>
+      <div class="sec-title">Frequently Asked Questions</div>
 
       <details class="faq" open>
-        <summary>
-          <span data-lang="en">Where is my game progress saved?</span>
-          <span data-lang="zh">我的游戏进度保存在哪里？</span>
-        </summary>
+        <summary>Where is my game progress saved?</summary>
         <div class="faq-body">
-          <span data-lang="en">All progress (levels, diamonds, Trials rank, Wind Workshop skills, gear, tasks, and achievements) is saved locally on your iPhone. Because the game is offline with no cloud account, uninstalling the app removes local save data.</span>
-          <span data-lang="zh">全部游戏进度（关卡、钻石、试炼段位、工坊技能、装备、任务和成就）均保存在您的 iPhone 本地。本游戏为纯离线单机，不包含云端账号，卸载应用会同时清除本地存档。</span>
+          All progress (levels, diamonds, Trials rank, Wind Workshop skills, gear, tasks, and achievements) is saved locally on your iPhone. Because the game is offline with no cloud account, uninstalling the app removes local save data.
         </div>
       </details>
 
       <details class="faq">
-        <summary>
-          <span data-lang="en">How do I reset my save data or change language?</span>
-          <span data-lang="zh">如何切换语言或重置存档？</span>
-        </summary>
+        <summary>How do I reset my save data or adjust audio settings?</summary>
         <div class="faq-body">
-          <span data-lang="en">In the village hub, tap the gear icon in the top-right corner to open <strong>Settings</strong>. From there you can toggle Sound Effects, Music, and Haptics, switch language (EN / ZH / JA / ES), view Privacy Policy, or tap <strong>Reset Save Data</strong> to start fresh.</span>
-          <span data-lang="zh">在主城点击右上角齿轮图标打开<strong>“设置”</strong>，即可开关音效、背景音乐与震动，切换语言（EN / ZH / JA / ES），查看隐私协议，或点击<strong>“重置存档数据”</strong>重新开始冒险。</span>
+          In the village hub, tap the gear icon in the top-right corner to open <strong>Settings</strong>. From there you can toggle Sound effects, Music, and Haptics, choose your interface language, view the Privacy Policy, or tap <strong>Reset Save Data</strong> to start fresh.
         </div>
       </details>
 
       <details class="faq">
-        <summary>
-          <span data-lang="en">Are there ads or in-app purchases?</span>
-          <span data-lang="zh">游戏里有广告或内购吗？</span>
-        </summary>
+        <summary>Are there ads or in-app purchases?</summary>
         <div class="faq-body">
-          <span data-lang="en">No. Huff N Puff: Money Forest has zero advertisements and zero in-app purchases. All diamonds, chests, gear drops, and daily forest gifts are earned purely through playing the game.</span>
-          <span data-lang="zh">没有。《Huff N Puff: Money Forest》不含任何广告，也没有内购项目。所有钻石、宝箱、装备掉落与每日森林赠礼均通过游玩免费获得。</span>
+          No. Huff N Puff: Money Forest has zero advertisements and zero in-app purchases. All diamonds, chests, gear drops, and daily forest gifts are earned purely through playing the game.
         </div>
       </details>
 
       <details class="faq">
-        <summary>
-          <span data-lang="en">Sound or haptics aren't working — what should I check?</span>
-          <span data-lang="zh">没有声音或震动怎么办？</span>
-        </summary>
+        <summary>Sound or haptics aren't working — what should I check?</summary>
         <div class="faq-body">
-          <span data-lang="en">Check that your iPhone's hardware Silent switch is off and volume is turned up, then verify that <strong>Sound effects</strong>, <strong>Music</strong>, and <strong>Haptics</strong> are set to <strong>ON</strong> inside the in-game Settings panel. Restarting the app also refreshes the audio session.</span>
-          <span data-lang="zh">请先确认 iPhone 侧边静音键未开启且媒体音量正常，然后在游戏“设置”中确认<strong>音效</strong>、<strong>音乐</strong>与<strong>震动</strong>均已设为开启。如仍无声音，可完全退出后重新启动游戏刷新音频会话。</span>
+          Check that your iPhone's hardware Silent switch is off and volume is turned up, then verify that <strong>Sound effects</strong>, <strong>Music</strong>, and <strong>Haptics</strong> are set to <strong>ON</strong> inside the in-game Settings panel. Restarting the app also refreshes the audio session.
         </div>
       </details>
 
-      <div class="sec-title">
-        <span data-lang="en">Reporting a Bug</span>
-        <span data-lang="zh">反馈问题请附带以下信息</span>
-      </div>
+      <div class="sec-title">Reporting a Bug</div>
       <div class="checklist">
-        <span data-lang="en">When emailing <a href="mailto:support@HuffNPuff.com" style="color:#A64D08;font-weight:900;">support@HuffNPuff.com</a>, please include:</span>
-        <span data-lang="zh">发送邮件至 <a href="mailto:support@HuffNPuff.com" style="color:#A64D08;font-weight:900;">support@HuffNPuff.com</a> 时，建议一并告知：</span>
-        <ul data-lang="en">
+        When emailing <a href="mailto:support@HuffNPuff.com" style="color:#A64D08;font-weight:900;">support@HuffNPuff.com</a>, please include:
+        <ul>
           <li><strong>App Version</strong> (shown inside Settings, e.g. 1.0.0)</li>
           <li><strong>Device Model &amp; iOS Version</strong> (e.g. iPhone 15 Pro, iOS 18)</li>
           <li><strong>What Happened</strong> (level number, wave, and steps to reproduce)</li>
-        </ul>
-        <ul data-lang="zh">
-          <li><strong>游戏版本号</strong>（可在主城“设置”界面查看，例如 1.0.0）</li>
-          <li><strong>设备型号与 iOS 系统版本</strong>（例如 iPhone 15 Pro，iOS 18）</li>
-          <li><strong>问题现象与复现步骤</strong>（所在关卡、波次及操作过程）</li>
         </ul>
       </div>
     </article>
@@ -545,24 +416,6 @@
 
   <script>
     (function () {
-      var btn = document.getElementById('langToggle');
-      function applyLang(lang) {
-        if (lang === 'zh') {
-          document.body.classList.add('zh');
-          document.documentElement.lang = 'zh-Hans';
-          btn.textContent = 'Switch to English';
-        } else {
-          document.body.classList.remove('zh');
-          document.documentElement.lang = 'en';
-          btn.textContent = '切换中文';
-        }
-      }
-      var params = new URLSearchParams(window.location.search);
-      applyLang(params.get('lang') === 'zh' ? 'zh' : 'en');
-      btn.addEventListener('click', function () {
-        applyLang(document.body.classList.contains('zh') ? 'en' : 'zh');
-      });
-
       var copyBtn = document.getElementById('copyEmailBtn');
       var toast = document.getElementById('copyToast');
       if (copyBtn) {
