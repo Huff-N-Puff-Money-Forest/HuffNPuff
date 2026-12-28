@@ -3,123 +3,788 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0B1020">
-  <title>Huff N Puff: Money Forest — Support &amp; Privacy</title>
+  <meta name="theme-color" content="#080D1C">
+  <title>Huff N Puff: Money Forest — Official Support &amp; Privacy</title>
   <style>
-    :root {
-      --parchment-top: #FDF2DA;
-      --parchment-bot: #ECD3A3;
-      --wood-dark: #43220B;
-      --gold-top: #FFE58A;
-      --gold-mid: #FFB22E;
-      --gold-bot: #DE7B0C;
-      --gold-lip: #8A4504;
-      --green-top: #94EB75;
-      --green-mid: #4CB83A;
-      --green-bot: #2E8220;
-      --green-lip: #1B5212;
-      --ink-dark: #43220B;
-      --ink-muted: #764B26;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", sans-serif;
-      background:
-        radial-gradient(ellipse 80% 45% at 50% 8%, rgba(255, 198, 72, 0.18), transparent 65%),
-        linear-gradient(180deg, #090E1D 0%, #101B2E 48%, #0A131E 100%);
-      color: var(--ink-dark);
-    }
-    .portal {
-      width: 100%;
-      max-width: 540px;
-      border-radius: 26px;
-      overflow: hidden;
-      border: 3px solid var(--wood-dark);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
-    }
-    .head {
-      background: linear-gradient(180deg, #D99748 0%, #A96424 52%, #7D4415 100%);
-      padding: 26px 20px 22px;
-      text-align: center;
-      border-bottom: 3px solid var(--wood-dark);
-    }
-    .kicker {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: #FFE89A;
-      background: rgba(45, 21, 6, 0.45);
-      border: 1px solid rgba(255, 224, 128, 0.4);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    h1 {
-      margin: 0;
-      font-size: 28px;
-      font-weight: 900;
-      color: #FFFFFF;
-      text-shadow: -1.5px -1.5px 0 var(--wood-dark), 1.5px -1.5px 0 var(--wood-dark), -1.5px 1.5px 0 var(--wood-dark), 1.5px 1.5px 0 var(--wood-dark), 0 3px 6px rgba(0, 0, 0, 0.45);
-    }
-    .sub { margin: 6px 0 0; font-size: 13.5px; font-weight: 700; color: #FFF4D6; }
-    .body {
-      background: linear-gradient(180deg, var(--parchment-top), var(--parchment-bot));
-      padding: 22px 20px 24px;
-      text-align: center;
-    }
-    .desc { margin: 0 0 18px; font-size: 14px; color: #543014; line-height: 1.65; }
-    .actions { display: grid; gap: 12px; }
-    .game-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 900;
-      padding: 13px 18px;
-      border-radius: 15px;
-      border: 2.2px solid var(--wood-dark);
-    }
-    .btn-gold {
-      background: linear-gradient(180deg, var(--gold-top) 0%, var(--gold-mid) 56%, var(--gold-bot) 100%);
-      color: var(--wood-dark);
-      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 4px 0 var(--gold-lip);
-    }
-    .btn-green {
-      background: linear-gradient(180deg, var(--green-top) 0%, var(--green-mid) 56%, var(--green-bot) 100%);
-      color: #FFFFFF;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 4px 0 var(--green-lip);
-    }
-    .mail { margin-top: 16px; font-size: 12.5px; color: var(--ink-muted); }
-    .mail a { color: #A64D08; font-weight: 800; text-decoration: none; }
-  </style>
+:root {
+  --night-0: #060913;
+  --night-1: #0D162B;
+  --night-2: #122138;
+  --parch-top: #FFF5DD;
+  --parch-mid: #F6E2B8;
+  --parch-bot: #E7CA92;
+  --parch-tile: #FFF9EC;
+  --wood-hi: #E3A252;
+  --wood-mid: #A85E20;
+  --wood-lo: #6D3810;
+  --wood-ink: #3B1C07;
+  --gold-hi: #FFF0A6;
+  --gold-mid: #FFB62E;
+  --gold-lo: #DB7408;
+  --gold-lip: #824003;
+  --green-hi: #A5F483;
+  --green-mid: #4CC039;
+  --green-lo: #297F1C;
+  --green-lip: #164C0E;
+  --blue-hi: #8BE0FF;
+  --blue-mid: #2EA3F5;
+  --blue-lo: #1665C7;
+  --blue-lip: #0C3A7A;
+  --ink: #3E1F09;
+  --ink-soft: #6F4521;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 198, 72, 0.20), transparent 62%),
+    radial-gradient(circle at 12% 32%, rgba(56, 178, 96, 0.16), transparent 40%),
+    radial-gradient(circle at 88% 68%, rgba(64, 152, 255, 0.14), transparent 44%),
+    linear-gradient(180deg, var(--night-0) 0%, var(--night-1) 46%, #08101C 100%);
+  padding: max(12px, env(safe-area-inset-top)) 12px max(38px, env(safe-area-inset-bottom));
+  line-height: 1.62;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Enchanted floating fireflies & starlight */
+.sky-fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.fly {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFBE0 0%, #FFBE3B 55%, transparent 100%);
+  box-shadow: 0 0 14px 4px rgba(255, 206, 78, 0.6);
+  animation: drift 7.5s ease-in-out infinite;
+}
+.fly.f1 { top: 8%; left: 10%; animation-duration: 6.4s; }
+.fly.f2 { top: 18%; right: 12%; animation-delay: 1.1s; animation-duration: 8.2s; width: 5px; height: 5px; }
+.fly.f3 { top: 38%; left: 5%; animation-delay: 2.4s; animation-duration: 7.2s; width: 6px; height: 6px; }
+.fly.f4 { top: 58%; right: 7%; animation-delay: 0.7s; animation-duration: 9.1s; }
+.fly.f5 { top: 76%; left: 11%; animation-delay: 3.0s; animation-duration: 7.8s; width: 5px; height: 5px; }
+.fly.f6 { top: 88%; right: 16%; animation-delay: 1.9s; animation-duration: 6.8s; width: 6px; height: 6px; }
+.fly.f7 { top: 28%; right: 24%; animation-delay: 3.7s; animation-duration: 8.6s; width: 4px; height: 4px; }
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.3; }
+  50% { transform: translate(14px, -22px) scale(1.3); opacity: 0.95; }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+
+.page-shell {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Floating Enchanted Top Nav */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 6px 8px 6px 10px;
+  border-radius: 22px;
+  background: rgba(12, 18, 34, 0.80);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 206, 86, 0.38);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  color: #FFF3D4;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+.brand-chip img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-mid);
+  background: #1C120A;
+  object-fit: cover;
+}
+.nav-links {
+  display: inline-flex;
+  gap: 4px;
+}
+.nav-link {
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #E7D6B8;
+  padding: 6px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+.nav-link:hover { color: #FFF8E6; background: rgba(255, 255, 255, 0.08); }
+.nav-link.active {
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold-mid) 58%, var(--gold-lo));
+  color: var(--wood-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 0 var(--gold-lip);
+}
+
+/* Main Game Frame Card */
+.book-frame {
+  border-radius: 28px;
+  overflow: hidden;
+  border: 3.5px solid var(--wood-ink);
+  box-shadow:
+    0 0 0 2px rgba(255, 208, 96, 0.45),
+    0 24px 56px rgba(0, 0, 0, 0.65);
+  background: var(--parch-bot);
+}
+
+/* Illustrated Game Key-Art Hero Stage */
+.hero-stage {
+  position: relative;
+  min-height: 292px;
+  padding: 22px 18px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  overflow: hidden;
+  background-color: #0B1224;
+  background-size: cover;
+  background-position: center 22%;
+}
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 35%, rgba(255, 208, 90, 0.20), transparent 70%),
+    linear-gradient(180deg, rgba(8, 12, 24, 0.25) 0%, rgba(10, 14, 26, 0.56) 56%, rgba(28, 14, 6, 0.94) 100%);
+  z-index: 0;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 600px;
+}
+.hero-logo {
+  width: min(290px, 74%);
+  height: auto;
+  display: block;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 22px rgba(255, 200, 72, 0.42));
+  animation: bob 4.6s ease-in-out infinite;
+}
+.hero-float-left,
+.hero-float-right {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.62));
+}
+.hero-float-left {
+  left: 6px;
+  top: 22px;
+  width: 108px;
+  transform: rotate(-8deg);
+}
+.hero-float-right {
+  right: 6px;
+  top: 22px;
+  width: 108px;
+  transform: rotate(8deg);
+}
+@media (max-width: 520px) {
+  .hero-float-left { width: 72px; left: 4px; top: 14px; opacity: 0.94; }
+  .hero-float-right { width: 72px; right: 4px; top: 14px; opacity: 0.94; }
+}
+
+.ribbon-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #FFF4CA;
+  background: linear-gradient(180deg, rgba(168, 94, 32, 0.92), rgba(96, 48, 14, 0.95));
+  border: 1.5px solid #FFD863;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  margin-bottom: 8px;
+}
+.hero-h1 {
+  margin: 0;
+  font-size: clamp(26px, 5vw, 34px);
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: 0.5px;
+  line-height: 1.15;
+  text-shadow:
+    -2px -2px 0 var(--wood-ink),
+     2px -2px 0 var(--wood-ink),
+    -2px  2px 0 var(--wood-ink),
+     2px  2px 0 var(--wood-ink),
+     0 4px 10px rgba(0, 0, 0, 0.65);
+}
+.hero-meta {
+  margin: 7px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #FDECC2;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+/* Carved Oak Plank Divider */
+.wood-beam {
+  height: 22px;
+  background: linear-gradient(180deg, var(--wood-hi) 0%, var(--wood-mid) 52%, var(--wood-lo) 100%);
+  border-top: 2.5px solid var(--wood-ink);
+  border-bottom: 3px solid var(--wood-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  box-shadow: inset 0 2px 0 rgba(255, 236, 178, 0.55);
+}
+.rivet {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFF4BE, #D4841A 70%, #6A3709 100%);
+  border: 1.5px solid var(--wood-ink);
+}
+.beam-gem {
+  width: 34px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FFB22E, #FFF2A8, #FFB22E);
+  border: 1.5px solid var(--wood-ink);
+}
+
+/* Textured Parchment Body */
+.parchment {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.45), transparent 36%),
+    radial-gradient(circle at 88% 92%, rgba(196, 134, 52, 0.16), transparent 40%),
+    linear-gradient(180deg, var(--parch-top) 0%, var(--parch-mid) 54%, var(--parch-bot) 100%);
+  padding: 22px 18px 26px;
+}
+@media (min-width: 600px) {
+  .parchment { padding: 26px 26px 30px; }
+}
+
+/* Stat / Guarantee Medallions with Real Game Art */
+.medallion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+@media (min-width: 580px) {
+  .medallion-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.medallion {
+  background: linear-gradient(180deg, #FFFDF5 0%, #F8E8C5 100%);
+  border: 2px solid #C9954D;
+  border-radius: 18px;
+  padding: 12px 10px 11px;
+  text-align: center;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), 0 4px 10px rgba(74, 40, 13, 0.12);
+}
+.medallion img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 6px;
+  filter: drop-shadow(0 3px 5px rgba(59, 28, 7, 0.25));
+}
+.medallion .m-val {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.medallion .m-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* Character Oath / Callout Banner */
+.oath-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #FFF9EB 0%, #F5DFB0 100%);
+  border: 2.2px solid #C58632;
+  border-radius: 20px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 6px 16px rgba(74, 40, 13, 0.12);
+}
+.oath-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 35% 30%, #2B3F6B, #111A30);
+  border: 2.5px solid var(--wood-ink);
+  box-shadow: 0 3px 0 var(--wood-ink);
+  padding: 4px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.oath-text { font-size: 13.8px; color: var(--ink); font-weight: 600; }
+.oath-text strong { color: #6E2F05; }
+@media (max-width: 480px) {
+  .oath-card { flex-direction: column; text-align: center; }
+}
+
+/* Section Heading with Fantasy Line */
+.cat-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 11px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #7D410E;
+}
+.cat-heading::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #C99145, transparent);
+}
+
+/* RPG Audit Table (Huff Trials Style) */
+.audit-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--parch-tile);
+  border: 2px solid #CCA05C;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(74, 40, 13, 0.08);
+}
+.audit-table th {
+  background: linear-gradient(180deg, #B8722B, #874A16);
+  color: #FFF7E4;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: left;
+  padding: 9px 10px;
+}
+.audit-table td {
+  padding: 9px 10px;
+  font-size: 12.2px;
+  border-top: 1px solid #E5CBA0;
+  color: #4A280D;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+.audit-table th:nth-child(1), .audit-table td:nth-child(1) { width: 28%; }
+.audit-table th:nth-child(2), .audit-table td:nth-child(2) { width: 28%; text-align: center; }
+.audit-table th:nth-child(3), .audit-table td:nth-child(3) { width: 44%; }
+.audit-table tr:nth-child(even) td { background: rgba(246, 228, 190, 0.35); }
+.pill-none {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #FFFFFF;
+  background: linear-gradient(180deg, var(--green-mid), var(--green-lo));
+  border: 1px solid var(--green-lip);
+  white-space: nowrap;
+}
+.pill-local {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #FFFFFF;
+  background: linear-gradient(180deg, var(--blue-mid), var(--blue-lo));
+  border: 1px solid var(--blue-lip);
+  white-space: nowrap;
+}
+
+/* Scroll Clause Panels */
+.clause {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FAF0D8 100%);
+  border: 1.8px solid #D3A96B;
+  border-radius: 18px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 9px rgba(74, 40, 13, 0.08);
+}
+.clause h2 {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  font-weight: 900;
+  color: #542707;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.num-crest {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--wood-ink);
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold-mid) 65%, var(--gold-lo));
+  border: 1.8px solid var(--wood-ink);
+  box-shadow: 0 2px 0 var(--gold-lip);
+  flex-shrink: 0;
+}
+.clause p { margin: 0 0 8px; font-size: 13.7px; color: #4A280D; }
+.clause p:last-child { margin-bottom: 0; }
+.clause ul { margin: 6px 0 0; padding-left: 20px; font-size: 13.4px; color: #4A280D; }
+.clause li { margin-bottom: 5px; }
+
+/* Collectible Character / Ally Cards */
+.ally-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.ally-card {
+  background: linear-gradient(180deg, #FFFDF5 0%, #F5DFB0 100%);
+  border: 2px solid #C88F42;
+  border-radius: 16px;
+  padding: 11px 7px 10px;
+  text-align: center;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 4px 10px rgba(74, 40, 13, 0.12);
+}
+.ally-card img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 5px;
+  filter: drop-shadow(0 5px 8px rgba(59, 28, 7, 0.3));
+}
+.ally-card h3 { margin: 0 0 3px; font-size: 12.5px; font-weight: 900; color: var(--ink); }
+.ally-card p { margin: 0; font-size: 10.8px; color: var(--ink-soft); line-height: 1.32; }
+.ally-role {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #FFF8E6;
+  background: linear-gradient(180deg, var(--wood-hi), var(--wood-lo));
+}
+
+/* Illustrated Feature Guide Grid */
+.guide-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+@media (min-width: 600px) {
+  .guide-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.guide-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: linear-gradient(180deg, #FFFDF7, #F9ECCD);
+  border: 1.8px solid #D3A868;
+  border-radius: 18px;
+  padding: 13px;
+  box-shadow: 0 3px 9px rgba(74, 40, 13, 0.08);
+}
+.guide-card img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: radial-gradient(circle, #2A385C, #121A2E);
+  border: 2px solid var(--wood-ink);
+  padding: 4px;
+}
+.guide-card h3 { margin: 0 0 3px; font-size: 14px; font-weight: 900; color: #542707; }
+.guide-card p { margin: 0; font-size: 12.6px; color: #5E3919; line-height: 1.48; }
+
+/* Glossy 3D Game Buttons */
+.btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; }
+.game-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  padding: 12px 20px;
+  border-radius: 15px;
+  border: 2.4px solid var(--wood-ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.game-btn::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 42%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: shimmer 4.2s ease-in-out infinite;
+}
+.game-btn:active { transform: translateY(2px); }
+.game-btn-gold {
+  background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold-mid) 56%, var(--gold-lo) 100%);
+  color: var(--wood-ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.72), 0 4px 0 var(--gold-lip), 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+.game-btn-green {
+  background: linear-gradient(180deg, var(--green-hi) 0%, var(--green-mid) 56%, var(--green-lo) 100%);
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 4px 0 var(--green-lip), 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+.game-btn-blue {
+  background: linear-gradient(180deg, var(--blue-hi) 0%, var(--blue-mid) 56%, var(--blue-lo) 100%);
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 4px 0 var(--blue-lip), 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Accordion FAQ */
+details.faq {
+  background: linear-gradient(180deg, #FFFDF7, #FAF0D8);
+  border: 1.8px solid #D3A868;
+  border-radius: 16px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 7px rgba(74, 40, 13, 0.07);
+}
+details.faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 15px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #4D2508;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq summary::after {
+  content: "+";
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold-mid));
+  border: 1.6px solid var(--wood-ink);
+  color: var(--wood-ink);
+  font-size: 16px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+details.faq[open] summary::after { content: "−"; }
+.faq-body {
+  padding: 10px 15px 14px;
+  font-size: 13.4px;
+  color: #543014;
+  border-top: 1.5px dashed #DFC08A;
+  background: rgba(255, 252, 244, 0.65);
+}
+
+/* Support Chest Contact Forge */
+.forge-cta {
+  position: relative;
+  margin-top: 18px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 214, 96, 0.28), transparent 65%),
+    linear-gradient(180deg, #331B0E 0%, #1F110A 100%);
+  border: 2.5px solid #D99742;
+  border-radius: 22px;
+  padding: 20px 18px 22px;
+  text-align: center;
+  color: #FFF4DC;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 178, 0.4), 0 10px 26px rgba(32, 14, 4, 0.35);
+}
+.forge-cta img.cta-art {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  margin: -6px auto 6px;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(255, 190, 52, 0.45));
+}
+.forge-cta h3 {
+  margin: 0 0 5px;
+  font-size: 18px;
+  font-weight: 900;
+  color: #FFE58A;
+}
+.forge-cta p {
+  margin: 0 0 14px;
+  font-size: 13.2px;
+  color: #E8D5B3;
+}
+
+/* Interactive Bug Report Composer (client-side mailto builder only) */
+.report-box {
+  background: linear-gradient(180deg, #FFFDF7, #F9EBC9);
+  border: 1.8px solid #D3A868;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.report-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 10px 0 13px;
+}
+@media (min-width: 560px) {
+  .report-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.field label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #774214;
+  margin-bottom: 4px;
+}
+.field input, .field select {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1.8px solid #CCA05C;
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+.copy-toast {
+  display: none;
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #A5F483;
+}
+.copy-toast.show { display: block; }
+
+.page-footer {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 11.8px;
+  color: rgba(235, 220, 192, 0.72);
+}
+.page-footer a { color: #FFD863; text-decoration: none; font-weight: 800; }
+</style>
 </head>
 <body>
-  <main class="portal">
-    <div class="head">
-      <div class="kicker">Offline Action Survival RPG</div>
-      <h1>Huff N Puff: Money Forest</h1>
-      <p class="sub">Official Player Support &amp; Privacy Hub</p>
-    </div>
-    <div class="body">
-      <p class="desc">
-        Blow the wolves away, collect gold, summon pig allies, and conquer 10 waves across 10 enchanted forest stages — 100% offline with zero ads and zero data collection.
-      </p>
-      <div class="actions">
-        <a class="game-btn btn-gold" href="./privacy-policy.html">Privacy Policy</a>
-        <a class="game-btn btn-green" href="./support.html">Technical Support</a>
+  <div class="sky-fx" aria-hidden="true">
+    <span class="fly f1"></span><span class="fly f2"></span><span class="fly f3"></span>
+    <span class="fly f4"></span><span class="fly f5"></span><span class="fly f6"></span>
+  </div>
+
+  <main class="page-shell" style="max-width:680px; margin-top:14px;">
+    <div class="book-frame">
+      <header class="hero-stage" style="min-height:360px; background-image:url('./assets/bg_start.webp');">
+        <img class="hero-float-left" src="./assets/hero.webp" alt="" aria-hidden="true">
+        <img class="hero-float-right" src="./assets/wolf.webp" alt="" aria-hidden="true">
+        <div class="hero-content">
+          <img class="hero-logo" src="./assets/logo.webp" alt="Huff N Puff: Money Forest" style="width:min(330px, 82%);">
+          <div class="ribbon-tag">Offline iPhone Action Survival RPG</div>
+          <h1 class="hero-h1">Blow the Wolves Away</h1>
+          <p class="hero-meta">10 Forest Stages · Roguelike Cards · Pig Allies · Zero Ads</p>
+        </div>
+      </header>
+
+      <div class="wood-beam" aria-hidden="true">
+        <span class="rivet"></span><span class="beam-gem"></span><span class="rivet"></span>
       </div>
-      <div class="mail">Contact: <a href="mailto:support@HuffNPuff.com">support@HuffNPuff.com</a></div>
+
+      <div class="parchment" style="text-align:center;">
+        <div class="medallion-grid">
+          <div class="medallion"><img src="./assets/hero.webp" alt=""><div class="m-val">10 Stages</div><div class="m-sub">10 Waves Each</div></div>
+          <div class="medallion"><img src="./assets/ally_brick.webp" alt=""><div class="m-val">3 Pig Allies</div><div class="m-sub">Straw · Wood · Brick</div></div>
+          <div class="medallion"><img src="./assets/diamond.webp" alt=""><div class="m-val">15 Trial Ranks</div><div class="m-sub">5 Wind Skills</div></div>
+          <div class="medallion"><img src="./assets/chest_gold.webp" alt=""><div class="m-val">100% Offline</div><div class="m-sub">No Ads · No IAP</div></div>
+        </div>
+
+        <p style="margin:0 0 18px; font-size:14.2px; color:#4C280C; font-weight:600;">
+          Welcome to the official player hub for <strong>Huff N Puff: Money Forest</strong>. View our Privacy Policy or open the Adventurer Support guide below.
+        </p>
+
+        <div class="btn-row">
+          <a class="game-btn game-btn-gold" href="./privacy-policy.html">Privacy Policy</a>
+          <a class="game-btn game-btn-green" href="./support.html">Technical Support</a>
+        </div>
+      </div>
     </div>
+
+    <footer class="page-footer">
+      Huff N Puff: Money Forest · <a href="mailto:support@HuffNPuff.com">support@HuffNPuff.com</a>
+    </footer>
   </main>
 </body>
 </html>
