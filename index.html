@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1020">
+  <title>Huff N Puff: Money Forest — Support &amp; Privacy</title>
+  <style>
+    :root {
+      --parchment-top: #FDF2DA;
+      --parchment-bot: #ECD3A3;
+      --wood-border: #6F3F16;
+      --wood-dark: #43220B;
+      --gold-top: #FFE58A;
+      --gold-mid: #FFB22E;
+      --gold-bot: #DE7B0C;
+      --gold-lip: #8A4504;
+      --green-top: #94EB75;
+      --green-mid: #4CB83A;
+      --green-bot: #2E8220;
+      --green-lip: #1B5212;
+      --ink-dark: #43220B;
+      --ink-muted: #764B26;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "PingFang SC", sans-serif;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 8%, rgba(255, 198, 72, 0.18), transparent 65%),
+        linear-gradient(180deg, #090E1D 0%, #101B2E 48%, #0A131E 100%);
+      color: var(--ink-dark);
+    }
+    .portal {
+      width: 100%;
+      max-width: 540px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 3px solid var(--wood-dark);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+    }
+    .head {
+      background: linear-gradient(180deg, #D99748 0%, #A96424 52%, #7D4415 100%);
+      padding: 26px 20px 22px;
+      text-align: center;
+      border-bottom: 3px solid var(--wood-dark);
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #FFE89A;
+      background: rgba(45, 21, 6, 0.45);
+      border: 1px solid rgba(255, 224, 128, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      color: #FFFFFF;
+      text-shadow: -1.5px -1.5px 0 var(--wood-dark), 1.5px -1.5px 0 var(--wood-dark), -1.5px 1.5px 0 var(--wood-dark), 1.5px 1.5px 0 var(--wood-dark), 0 3px 6px rgba(0, 0, 0, 0.45);
+    }
+    .sub {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFF4D6;
+    }
+    .body {
+      background: linear-gradient(180deg, var(--parchment-top), var(--parchment-bot));
+      padding: 22px 20px 24px;
+      text-align: center;
+    }
+    .desc {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #543014;
+      line-height: 1.65;
+    }
+    .actions {
+      display: grid;
+      gap: 12px;
+    }
+    .game-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 13px 18px;
+      border-radius: 15px;
+      border: 2.2px solid var(--wood-dark);
+    }
+    .btn-gold {
+      background: linear-gradient(180deg, var(--gold-top) 0%, var(--gold-mid) 56%, var(--gold-bot) 100%);
+      color: var(--wood-dark);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 4px 0 var(--gold-lip);
+    }
+    .btn-green {
+      background: linear-gradient(180deg, var(--green-top) 0%, var(--green-mid) 56%, var(--green-bot) 100%);
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 4px 0 var(--green-lip);
+    }
+    .mail {
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .mail a {
+      color: #A64D08;
+      font-weight: 800;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="portal">
+    <div class="head">
+      <div class="kicker">Offline Action Survival RPG</div>
+      <h1>Huff N Puff: Money Forest</h1>
+      <p class="sub">Official Player Support &amp; Privacy Hub</p>
+    </div>
+    <div class="body">
+      <p class="desc">
+        Blow the wolves away, collect gold, summon pig allies, and conquer 10 waves across 10 enchanted forest stages — 100% offline with zero ads and zero data collection.
+      </p>
+      <div class="actions">
+        <a class="game-btn btn-gold" href="./privacy-policy.html">Privacy Policy · 隐私协议</a>
+        <a class="game-btn btn-green" href="./support.html">Technical Support · 技术支持</a>
+      </div>
+      <div class="mail">Contact: <a href="mailto:support@HuffNPuff.com">support@HuffNPuff.com</a></div>
+    </div>
+  </main>
+</body>
+</html>
