@@ -945,4 +945,33 @@ details.faq[open] summary::after { content: "−"; }
         copyBtn.addEventListener('click', function () {
           var email = 'support@HuffNPuff.com';
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText
+            navigator.clipboard.writeText(email).catch(function () {});
+          }
+          toast.classList.add('show');
+          setTimeout(function () { toast.classList.remove('show'); }, 2600);
+        });
+      }
+      var draftBtn = document.getElementById('draftMailBtn');
+      function updateMailto() {
+        var topic = document.getElementById('fTopic').value || 'Support';
+        var dev = document.getElementById('fDevice').value || '';
+        var ver = document.getElementById('fVersion').value || '1.0.0';
+        var stg = document.getElementById('fStage').value || '';
+        var subj = encodeURIComponent('[Huff N Puff] ' + topic);
+        var body = encodeURIComponent(
+          'App Version: ' + ver + '\n' +
+          'Device / iOS: ' + dev + '\n' +
+          'Stage / Wave: ' + stg + '\n\n' +
+          'Details:\n'
+        );
+        draftBtn.href = 'mailto:support@HuffNPuff.com?subject=' + subj + '&body=' + body;
+      }
+      ['fTopic', 'fDevice', 'fVersion', 'fStage'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateMailto);
+      });
+      updateMailto();
+    })();
+  </script>
+</body>
+</html>
