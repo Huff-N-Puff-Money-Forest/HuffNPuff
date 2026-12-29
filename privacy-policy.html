@@ -451,6 +451,17 @@ body {
   border: 1px solid var(--blue-lip);
   white-space: nowrap;
 }
+.pill-sdk {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 900;
+  color: var(--wood-ink);
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold-mid) 65%, var(--gold-lo));
+  border: 1px solid var(--gold-lip);
+  white-space: nowrap;
+}
 
 /* Scroll Clause Panels */
 .clause {
@@ -486,8 +497,16 @@ body {
 }
 .clause p { margin: 0 0 8px; font-size: 13.7px; color: #4A280D; }
 .clause p:last-child { margin-bottom: 0; }
-.clause ul { margin: 6px 0 0; padding-left: 20px; font-size: 13.4px; color: #4A280D; }
+.clause ul { margin: 6px 0 8px; padding-left: 20px; font-size: 13.4px; color: #4A280D; }
+.clause ul:last-child { margin-bottom: 0; }
 .clause li { margin-bottom: 5px; }
+.clause a, .faq-body a {
+  color: #874A16;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.clause a:hover, .faq-body a:hover { color: var(--wood-ink); }
 
 /* Collectible Character / Ally Cards */
 .ally-grid {
@@ -768,7 +787,7 @@ details.faq[open] summary::after { content: "−"; }
           <img class="hero-logo" src="./assets/logo.webp" alt="Huff N Puff: Money Forest">
           <div class="ribbon-tag">Forest Guardian Oath</div>
           <h1 class="hero-h1">Privacy Policy</h1>
-          <p class="hero-meta">Effective December 2026 · Offline iPhone Action Survival RPG</p>
+          <p class="hero-meta">Effective December 2026 · Single-Player iPhone Action Survival RPG</p>
         </div>
       </header>
 
@@ -780,13 +799,13 @@ details.faq[open] summary::after { content: "−"; }
         <div class="medallion-grid">
           <div class="medallion">
             <img src="./assets/hero.webp" alt="">
-            <div class="m-val">100% Offline</div>
+            <div class="m-val">No Sign-In</div>
             <div class="m-sub">No Account Needed</div>
           </div>
           <div class="medallion">
             <img src="./assets/diamond.webp" alt="">
-            <div class="m-val">Zero Tracking</div>
-            <div class="m-sub">No IDFA · No SDKs</div>
+            <div class="m-val">ATT Choice</div>
+            <div class="m-sub">Facebook SDK Only</div>
           </div>
           <div class="medallion">
             <img src="./assets/coin.webp" alt="">
@@ -803,7 +822,7 @@ details.faq[open] summary::after { content: "−"; }
         <div class="oath-card">
           <img class="oath-avatar" src="./assets/hero.webp" alt="Huff the Pig">
           <div class="oath-text">
-            <strong>Huff N Puff: Money Forest</strong> is built as a completely offline single-player adventure. Your forest runs, upgrades, diamonds, and settings never leave your iPhone — we do not collect, transmit, profile, or sell any personal data.
+            <strong>Huff N Puff: Money Forest</strong> is a single-player adventure with no user accounts, no in-game ads, and no in-app purchases. Your forest runs, upgrades, diamonds, and settings stay locally on your iPhone. The only third-party SDK integrated is the <strong>Meta (Facebook) SDK</strong> for app event analytics and campaign attribution, respecting your iOS privacy controls.
           </div>
         </div>
 
@@ -820,12 +839,12 @@ details.faq[open] summary::after { content: "−"; }
             <tr>
               <td><strong>Identity &amp; Accounts</strong></td>
               <td><span class="pill-none">NOT COLLECTED</span></td>
-              <td>No sign-in, email, phone, or cloud profile required.</td>
+              <td>No sign-in, name, email, phone, or cloud profile required.</td>
             </tr>
             <tr>
-              <td><strong>Ads, IDFA &amp; Analytics</strong></td>
-              <td><span class="pill-none">NOT COLLECTED</span></td>
-              <td>Zero third-party ad SDKs, trackers, or behavioral telemetry.</td>
+              <td><strong>Attribution &amp; App Events</strong></td>
+              <td><span class="pill-sdk">FACEBOOK SDK</span></td>
+              <td>App launch/lifecycle events, device metadata &amp; IDFV via Meta SDK; IDFA accessed only with iOS ATT permission.</td>
             </tr>
             <tr>
               <td><strong>Device Sensors &amp; Location</strong></td>
@@ -843,29 +862,45 @@ details.faq[open] summary::after { content: "−"; }
         <div class="cat-heading">Full Policy Details</div>
 
         <section class="clause">
-          <h2><span class="num-crest">1</span>Information We Do Not Collect</h2>
-          <p>We do <strong>not</strong> collect, transmit to external servers, sell, or share personal information or device identifiers. The game contains no third-party advertising networks, no cross-app tracking frameworks, no analytics SDKs, and no in-app purchase billing data.</p>
+          <h2><span class="num-crest">1</span>Third-Party SDK (Meta / Facebook SDK) &amp; Data Collected</h2>
+          <p>We do <strong>not</strong> require user registration and do not collect your name, phone number, precise GPS location, contacts, photos, camera, microphone, or billing data. The game displays no in-game advertisements and offers no in-app purchases.</p>
+          <p>To measure marketing campaign effectiveness (ad attribution) and basic application stability, the app integrates the <strong>Facebook SDK</strong> provided by <strong>Meta Platforms, Inc.</strong> When your iPhone is connected to the internet, the Facebook SDK may automatically collect and transmit:</p>
+          <ul>
+            <li><strong>Device &amp; Network Metadata:</strong> Vendor Identifier (IDFV), IP address, iPhone model, iOS version, language, time zone, screen dimensions, and network status.</li>
+            <li><strong>Advertising Identifier (IDFA):</strong> Accessed <strong>only</strong> if you explicitly grant permission via Apple's iOS App Tracking Transparency (ATT) prompt.</li>
+            <li><strong>App Events &amp; Diagnostics:</strong> Standard lifecycle telemetry (such as app installation, app launch/activation, and crash or performance diagnostics).</li>
+          </ul>
+          <p>Meta processes this data in accordance with the <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer">Meta Privacy Policy</a>.</p>
         </section>
 
         <section class="clause">
-          <h2><span class="num-crest">2</span>On-Device Local Storage &amp; Deletion</h2>
-          <p>All adventure data — including your chosen nickname and avatar, unlocked stages, Huff Trials rank, Wind Workshop skills, 7 gear slots, chests, daily tasks, achievements, earned diamonds, and audio/language settings — is saved strictly on your iPhone using local iOS storage.</p>
-          <p><strong>Your Control:</strong> Erase all local progress immediately anytime via <em>Settings → Reset Save Data</em> in the village hub, or uninstall the app to remove all locally stored data from your device.</p>
+          <h2><span class="num-crest">2</span>iOS App Tracking Transparency (ATT) &amp; Your Choices</h2>
+          <p>We honor your iOS privacy preferences. If the app presents Apple's <strong>App Tracking Transparency (ATT)</strong> prompt asking permission to track your activity across other companies' apps and websites for campaign measurement, your choice is completely optional:</p>
+          <ul>
+            <li>Selecting <em>Ask App Not to Track</em> blocks access to your iOS Advertising Identifier (IDFA) without restricting any gameplay content, stages, or features.</li>
+            <li>You can view or change your permission anytime on your device under <em>iOS Settings → Privacy &amp; Security → Tracking</em>.</li>
+          </ul>
         </section>
 
         <section class="clause">
-          <h2><span class="num-crest">3</span>In-App WebView &amp; Hosted Pages</h2>
-          <p>Core gameplay requires zero internet access. Only when you explicitly tap <em>Privacy Policy</em> or <em>Support</em> inside Settings or the Title screen will the app attempt to load the latest hosted H5 page in an in-app WebView. If your device is offline or the page cannot be reached, the app automatically displays the bundled local copy stored inside the game.</p>
+          <h2><span class="num-crest">3</span>On-Device Local Storage &amp; Deletion</h2>
+          <p>All adventure progress — including your chosen nickname and avatar, unlocked stages, Huff Trials rank, Wind Workshop skills, 7 gear slots, chests, daily tasks, achievements, earned diamonds, and audio/language settings — is saved strictly on your iPhone using local iOS storage and is not uploaded to our servers.</p>
+          <p><strong>Your Control:</strong> Erase all local save data anytime via <em>Settings → Reset Save Data</em> in the village hub, or uninstall the app to remove all locally stored game data from your iPhone. For privacy or data deletion inquiries regarding SDK telemetry processed by Meta, you may use Meta's privacy settings or contact us at <a href="mailto:support@HuffNPuff.com">support@HuffNPuff.com</a>.</p>
         </section>
 
         <section class="clause">
-          <h2><span class="num-crest">4</span>Children's Privacy</h2>
-          <p>Because Huff N Puff: Money Forest collects no personal information from any user, has no chat or user-generated content, and displays no ads, it is designed to honor children's privacy protections worldwide.</p>
+          <h2><span class="num-crest">4</span>Network Access &amp; In-App WebView</h2>
+          <p>Core single-player gameplay runs locally on your iPhone and can be played offline. Network connections occur only when your device is online for (1) standard background event and attribution requests handled by the Facebook SDK as described in Section 1, and (2) loading the latest hosted <em>Privacy Policy</em> or <em>Support</em> page when you explicitly tap those links in an in-app WebView (automatically falling back to the bundled local copy if your device is offline).</p>
         </section>
 
         <section class="clause">
-          <h2><span class="num-crest">5</span>Support Emails &amp; Policy Updates</h2>
-          <p>If you choose to email our support team for help, your email address and message are used solely to respond and assist with your inquiry. If we revise this Privacy Policy in a future release, the updated version will be published here with a new effective date.</p>
+          <h2><span class="num-crest">5</span>Children's Privacy</h2>
+          <p>Huff N Puff: Money Forest is intended for a general audience and features no chat or user-generated content. We do not knowingly collect personal information from, or enable cross-app advertising tracking for, children under the age of 13 (or the applicable minimum age in your jurisdiction). If you are a parent or guardian and believe your child has provided personal information, please contact us at <a href="mailto:support@HuffNPuff.com">support@HuffNPuff.com</a> so we can assist promptly.</p>
+        </section>
+
+        <section class="clause">
+          <h2><span class="num-crest">6</span>Support Emails, Privacy Rights &amp; Updates</h2>
+          <p>If you email our support team, your email address and message are used solely to respond to and resolve your inquiry. Depending on your region (such as under GDPR or CCPA/CPRA), you may have rights to request access to, deletion of, or opt-out of certain data sharing/tracking via your iOS Tracking settings or by contacting us. If we update this Privacy Policy in a future release, the revised version will be posted here with an updated effective date.</p>
         </section>
 
         <div class="forge-cta">

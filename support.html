@@ -451,6 +451,17 @@ body {
   border: 1px solid var(--blue-lip);
   white-space: nowrap;
 }
+.pill-sdk {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 900;
+  color: var(--wood-ink);
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold-mid) 65%, var(--gold-lo));
+  border: 1px solid var(--gold-lip);
+  white-space: nowrap;
+}
 
 /* Scroll Clause Panels */
 .clause {
@@ -486,8 +497,16 @@ body {
 }
 .clause p { margin: 0 0 8px; font-size: 13.7px; color: #4A280D; }
 .clause p:last-child { margin-bottom: 0; }
-.clause ul { margin: 6px 0 0; padding-left: 20px; font-size: 13.4px; color: #4A280D; }
+.clause ul { margin: 6px 0 8px; padding-left: 20px; font-size: 13.4px; color: #4A280D; }
+.clause ul:last-child { margin-bottom: 0; }
 .clause li { margin-bottom: 5px; }
+.clause a, .faq-body a {
+  color: #874A16;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.clause a:hover, .faq-body a:hover { color: var(--wood-ink); }
 
 /* Collectible Character / Ally Cards */
 .ally-grid {
@@ -847,7 +866,7 @@ details.faq[open] summary::after { content: "−"; }
         <details class="faq" open>
           <summary>Where is my game progress stored?</summary>
           <div class="faq-body">
-            All progress — unlocked levels, Huff Trials rank, Wind Workshop skills, 7 gear slots, chests, daily tasks, achievements, and earned diamonds — is stored locally on your iPhone. Because the game is 100% offline with no cloud login, uninstalling the app removes your local save.
+            All progress — unlocked levels, Huff Trials rank, Wind Workshop skills, 7 gear slots, chests, daily tasks, achievements, and earned diamonds — is stored locally on your iPhone. Gameplay works offline and uses no cloud account login, so uninstalling the app removes your local save.
           </div>
         </details>
 
@@ -861,7 +880,14 @@ details.faq[open] summary::after { content: "−"; }
         <details class="faq">
           <summary>Are there ads or in-app purchases?</summary>
           <div class="faq-body">
-            No. Huff N Puff: Money Forest has zero advertisements and zero in-app purchases. Every diamond, chest, gear piece, and daily forest gift is earned purely through playing.
+            No. Huff N Puff: Money Forest has zero in-game advertisements and zero in-app purchases. Every diamond, chest, gear piece, and daily forest gift is earned purely through playing.
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Why might iOS ask about tracking permission?</summary>
+          <div class="faq-body">
+            The app integrates the Meta (Facebook) SDK solely for basic app event analytics and campaign attribution. If iOS displays an App Tracking Transparency prompt, your choice is completely optional — selecting <em>Ask App Not to Track</em> does not limit any gameplay content, and you can change your preference anytime in <strong>iOS Settings → Privacy &amp; Security → Tracking</strong>. See our <a href="./privacy-policy.html">Privacy Policy</a> for full details.
           </div>
         </details>
 
@@ -884,6 +910,7 @@ details.faq[open] summary::after { content: "−"; }
                 <option value="Gameplay Question">Gameplay Question</option>
                 <option value="Bug Report">Bug Report</option>
                 <option value="Audio / Haptics">Audio / Haptics</option>
+                <option value="Privacy &amp; Data Question">Privacy &amp; Data Question</option>
                 <option value="Feedback &amp; Ideas">Feedback &amp; Ideas</option>
               </select>
             </div>
@@ -918,33 +945,4 @@ details.faq[open] summary::after { content: "−"; }
         copyBtn.addEventListener('click', function () {
           var email = 'support@HuffNPuff.com';
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(email).catch(function () {});
-          }
-          toast.classList.add('show');
-          setTimeout(function () { toast.classList.remove('show'); }, 2600);
-        });
-      }
-      var draftBtn = document.getElementById('draftMailBtn');
-      function updateMailto() {
-        var topic = document.getElementById('fTopic').value || 'Support';
-        var dev = document.getElementById('fDevice').value || '';
-        var ver = document.getElementById('fVersion').value || '1.0.0';
-        var stg = document.getElementById('fStage').value || '';
-        var subj = encodeURIComponent('[Huff N Puff] ' + topic);
-        var body = encodeURIComponent(
-          'App Version: ' + ver + '\n' +
-          'Device / iOS: ' + dev + '\n' +
-          'Stage / Wave: ' + stg + '\n\n' +
-          'Details:\n'
-        );
-        draftBtn.href = 'mailto:support@HuffNPuff.com?subject=' + subj + '&body=' + body;
-      }
-      ['fTopic', 'fDevice', 'fVersion', 'fStage'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) el.addEventListener('input', updateMailto);
-      });
-      updateMailto();
-    })();
-  </script>
-</body>
-</html>
+            navigator.clipboard.writeText
