@@ -102,19 +102,22 @@ body {
 
 /* Floating Enchanted Top Nav */
 .nav-bar {
+  position: sticky;
+  top: max(8px, env(safe-area-inset-top));
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
   margin-bottom: 14px;
   padding: 6px 8px 6px 10px;
   border-radius: 22px;
-  background: rgba(12, 18, 34, 0.80);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1.5px solid rgba(255, 206, 86, 0.38);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  background: rgba(10, 16, 32, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 206, 86, 0.42);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 .brand-chip {
   display: inline-flex;
@@ -126,10 +129,17 @@ body {
   font-weight: 900;
   letter-spacing: 0.2px;
   white-space: nowrap;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.brand-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .brand-chip img {
   width: 26px;
   height: 26px;
+  flex-shrink: 0;
   border-radius: 50%;
   border: 2px solid var(--gold-mid);
   background: #1C120A;
@@ -137,6 +147,8 @@ body {
 }
 .nav-links {
   display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
   gap: 4px;
 }
 .nav-link {
@@ -148,6 +160,18 @@ body {
   border-radius: 999px;
   white-space: nowrap;
   transition: all 0.16s ease;
+}
+@media (max-width: 390px) {
+  .nav-bar { padding: 5px 6px 5px 8px; gap: 6px; }
+  .brand-chip { font-size: 11px; gap: 5px; }
+  .brand-chip img { width: 22px; height: 22px; }
+  .nav-link { font-size: 10.5px; padding: 5px 9px; }
+}
+.contact-email {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #FFE58A;
 }
 .nav-link:hover { color: #FFF8E6; background: rgba(255, 255, 255, 0.08); }
 .nav-link.active {
@@ -799,9 +823,9 @@ details.faq[open] summary::after { content: "−"; }
         <div class="forge-cta" style="margin-top:0; margin-bottom:20px;">
           <img class="cta-art" src="./assets/chest_gold.webp" alt="">
           <h3>Need Help in the Money Forest?</h3>
-          <p>Explore the quick survival manual and FAQ below, or message our team directly.</p>
+          <p>Explore the quick survival manual and FAQ below, or contact our team directly.</p>
+          <p class="contact-email">Support Email: <strong>support@HuffNPuff.com</strong></p>
           <div class="btn-row">
-            <a class="game-btn game-btn-gold" href="mailto:support@HuffNPuff.com?subject=Huff%20N%20Puff%20Support">Email support@HuffNPuff.com</a>
             <button class="game-btn game-btn-blue" id="copyEmailBtn" type="button">Copy Email Address</button>
           </div>
           <div class="copy-toast" id="copyToast" role="status" aria-live="polite">Copied support@HuffNPuff.com to clipboard!</div>
@@ -898,43 +922,10 @@ details.faq[open] summary::after { content: "−"; }
           </div>
         </details>
 
-        <div class="cat-heading">Quick Bug Report Helper</div>
-        <div class="report-box">
-          <p style="margin:0 0 6px; font-size:13.3px; color:#522D10; font-weight:600;">
-            Optional: fill in your details below to open a pre-formatted email draft in your mail app (nothing is uploaded from this page).
-          </p>
-          <div class="report-grid">
-            <div class="field">
-              <label for="fTopic">Topic</label>
-              <select id="fTopic">
-                <option value="Gameplay Question">Gameplay Question</option>
-                <option value="Bug Report">Bug Report</option>
-                <option value="Audio / Haptics">Audio / Haptics</option>
-                <option value="Privacy &amp; Data Question">Privacy &amp; Data Question</option>
-                <option value="Feedback &amp; Ideas">Feedback &amp; Ideas</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="fDevice">iPhone Model &amp; iOS</label>
-              <input id="fDevice" type="text" placeholder="e.g. iPhone 15 Pro, iOS 18">
-            </div>
-            <div class="field">
-              <label for="fVersion">App Version</label>
-              <input id="fVersion" type="text" value="1.0.0">
-            </div>
-            <div class="field">
-              <label for="fStage">Stage / Wave (Optional)</label>
-              <input id="fStage" type="text" placeholder="e.g. Stage 3, Wave 10">
-            </div>
-          </div>
-          <div class="btn-row">
-            <a class="game-btn game-btn-green" id="draftMailBtn" href="mailto:support@HuffNPuff.com?subject=Huff%20N%20Puff%20Support">Open Email Draft</a>
-          </div>
-        </div>
       </article>
     </div>
 
-    <footer class="page-footer">Huff N Puff: Money Forest · <a href="./privacy-policy.html">Privacy Policy</a> · <a href="mailto:support@HuffNPuff.com">support@HuffNPuff.com</a></footer>
+    <footer class="page-footer">Huff N Puff: Money Forest · <a href="./privacy-policy.html">Privacy Policy</a> · support@HuffNPuff.com</footer>
   </main>
 
   <script>
@@ -951,26 +942,6 @@ details.faq[open] summary::after { content: "−"; }
           setTimeout(function () { toast.classList.remove('show'); }, 2600);
         });
       }
-      var draftBtn = document.getElementById('draftMailBtn');
-      function updateMailto() {
-        var topic = document.getElementById('fTopic').value || 'Support';
-        var dev = document.getElementById('fDevice').value || '';
-        var ver = document.getElementById('fVersion').value || '1.0.0';
-        var stg = document.getElementById('fStage').value || '';
-        var subj = encodeURIComponent('[Huff N Puff] ' + topic);
-        var body = encodeURIComponent(
-          'App Version: ' + ver + '\n' +
-          'Device / iOS: ' + dev + '\n' +
-          'Stage / Wave: ' + stg + '\n\n' +
-          'Details:\n'
-        );
-        draftBtn.href = 'mailto:support@HuffNPuff.com?subject=' + subj + '&body=' + body;
-      }
-      ['fTopic', 'fDevice', 'fVersion', 'fStage'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) el.addEventListener('input', updateMailto);
-      });
-      updateMailto();
     })();
   </script>
 </body>

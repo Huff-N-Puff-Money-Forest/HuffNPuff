@@ -102,19 +102,22 @@ body {
 
 /* Floating Enchanted Top Nav */
 .nav-bar {
+  position: sticky;
+  top: max(8px, env(safe-area-inset-top));
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
   margin-bottom: 14px;
   padding: 6px 8px 6px 10px;
   border-radius: 22px;
-  background: rgba(12, 18, 34, 0.80);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1.5px solid rgba(255, 206, 86, 0.38);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  background: rgba(10, 16, 32, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 206, 86, 0.42);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 .brand-chip {
   display: inline-flex;
@@ -126,10 +129,17 @@ body {
   font-weight: 900;
   letter-spacing: 0.2px;
   white-space: nowrap;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.brand-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .brand-chip img {
   width: 26px;
   height: 26px;
+  flex-shrink: 0;
   border-radius: 50%;
   border: 2px solid var(--gold-mid);
   background: #1C120A;
@@ -137,6 +147,8 @@ body {
 }
 .nav-links {
   display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
   gap: 4px;
 }
 .nav-link {
@@ -148,6 +160,18 @@ body {
   border-radius: 999px;
   white-space: nowrap;
   transition: all 0.16s ease;
+}
+@media (max-width: 390px) {
+  .nav-bar { padding: 5px 6px 5px 8px; gap: 6px; }
+  .brand-chip { font-size: 11px; gap: 5px; }
+  .brand-chip img { width: 22px; height: 22px; }
+  .nav-link { font-size: 10.5px; padding: 5px 9px; }
+}
+.contact-email {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #FFE58A;
 }
 .nav-link:hover { color: #FFF8E6; background: rgba(255, 255, 255, 0.08); }
 .nav-link.active {
@@ -870,7 +894,7 @@ details.faq[open] summary::after { content: "−"; }
             <li><strong>Advertising Identifier (IDFA):</strong> Accessed <strong>only</strong> if you explicitly grant permission via Apple's iOS App Tracking Transparency (ATT) prompt.</li>
             <li><strong>App Events &amp; Diagnostics:</strong> Standard lifecycle telemetry (such as app installation, app launch/activation, and crash or performance diagnostics).</li>
           </ul>
-          <p>Meta processes this data in accordance with the <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer">Meta Privacy Policy</a>.</p>
+          <p>Meta processes this data in accordance with the <strong>Meta Privacy Policy</strong>.</p>
         </section>
 
         <section class="clause">
@@ -885,7 +909,7 @@ details.faq[open] summary::after { content: "−"; }
         <section class="clause">
           <h2><span class="num-crest">3</span>On-Device Local Storage &amp; Deletion</h2>
           <p>All adventure progress — including your chosen nickname and avatar, unlocked stages, Huff Trials rank, Wind Workshop skills, 7 gear slots, chests, daily tasks, achievements, earned diamonds, and audio/language settings — is saved strictly on your iPhone using local iOS storage and is not uploaded to our servers.</p>
-          <p><strong>Your Control:</strong> Erase all local save data anytime via <em>Settings → Reset Save Data</em> in the village hub, or uninstall the app to remove all locally stored game data from your iPhone. For privacy or data deletion inquiries regarding SDK telemetry processed by Meta, you may use Meta's privacy settings or contact us at <a href="mailto:support@HuffNPuff.com">support@HuffNPuff.com</a>.</p>
+          <p><strong>Your Control:</strong> Erase all local save data anytime via <em>Settings → Reset Save Data</em> in the village hub, or uninstall the app to remove all locally stored game data from your iPhone. For privacy or data deletion inquiries regarding SDK telemetry processed by Meta, you may use Meta's privacy settings or contact us at <strong>support@HuffNPuff.com</strong>.</p>
         </section>
 
         <section class="clause">
@@ -895,7 +919,7 @@ details.faq[open] summary::after { content: "−"; }
 
         <section class="clause">
           <h2><span class="num-crest">5</span>Children's Privacy</h2>
-          <p>Huff N Puff: Money Forest is intended for a general audience and features no chat or user-generated content. We do not knowingly collect personal information from, or enable cross-app advertising tracking for, children under the age of 13 (or the applicable minimum age in your jurisdiction). If you are a parent or guardian and believe your child has provided personal information, please contact us at <a href="mailto:support@HuffNPuff.com">support@HuffNPuff.com</a> so we can assist promptly.</p>
+          <p>Huff N Puff: Money Forest is intended for a general audience and features no chat or user-generated content. We do not knowingly collect personal information from, or enable cross-app advertising tracking for, children under the age of 13 (or the applicable minimum age in your jurisdiction). If you are a parent or guardian and believe your child has provided personal information, please contact us at <strong>support@HuffNPuff.com</strong> so we can assist promptly.</p>
         </section>
 
         <section class="clause">
@@ -907,15 +931,15 @@ details.faq[open] summary::after { content: "−"; }
           <img class="cta-art" src="./assets/chest_gold.webp" alt="">
           <h3>Questions About Your Privacy?</h3>
           <p>The Money Forest team is always happy to help.</p>
+          <p class="contact-email">Support Email: <strong>support@HuffNPuff.com</strong></p>
           <div class="btn-row">
-            <a class="game-btn game-btn-gold" href="mailto:support@HuffNPuff.com">Email support@HuffNPuff.com</a>
             <a class="game-btn game-btn-green" href="./support.html">Visit Support Hub</a>
           </div>
         </div>
       </article>
     </div>
 
-    <footer class="page-footer">Huff N Puff: Money Forest · <a href="./support.html">Technical Support</a> · <a href="mailto:support@HuffNPuff.com">support@HuffNPuff.com</a></footer>
+    <footer class="page-footer">Huff N Puff: Money Forest · <a href="./support.html">Technical Support</a> · support@HuffNPuff.com</footer>
   </main>
 </body>
 </html>
